@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10051f">
+<title>Para Sara 💜 — Nuestro primer mes, otra vez</title>
+<style>
+:root{--violet:#bd8cff;--pink:#ff9bcf;--white:#fff8ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#090414;color:var(--white);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-50%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg,transparent,#a34cff12,transparent,#ff8fcf10,transparent);animation:nebula 32s linear infinite}
+@keyframes nebula{to{transform:rotate(360deg)}}
+.cursor-glow{position:fixed;width:180px;height:180px;border-radius:50%;pointer-events:none;z-index:5;background:radial-gradient(circle,#dba5ff18,transparent 70%);transform:translate(-50%,-50%)}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:55px 20px;background:radial-gradient(ellipse at 50% 10%,#51216b66,transparent 55%)}
+.card{max-width:850px;width:100%;padding:clamp(26px,5vw,58px);border:1px solid #d6a8ff55;border-radius:28px;background:linear-gradient(145deg,#21112ddd,#10091beF);box-shadow:0 0 70px #a34cff22, inset 0 0 35px #d98fff0c;text-align:center}
+.eyebrow{color:#e2b9ff;letter-spacing:4px;text-transform:uppercase;font:12px Arial,sans-serif}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.05;margin:18px 0;color:#fff;text-shadow:0 0 25px #d28aff88}
+h1 span{color:#e3b5ff}
+.date{color:#f6b9dc;font:14px Arial,sans-serif;letter-spacing:2px;margin-bottom:32px}
+.letter{text-align:left;font-size:clamp(17px,2.3vw,20px);line-height:1.9;color:#f5eafa}
+.letter p{margin:0 0 19px}
+.signature{text-align:center;color:#e8baff;font-size:24px;font-style:italic;margin:30px 0}
+button{border:0;border-radius:999px;padding:17px 30px;background:linear-gradient(100deg,#a45be7,#ef83bf);color:#fff;font-weight:bold;font-size:16px;letter-spacing:.5px;cursor:pointer;box-shadow:0 8px 30px #bc65df55;transition:.25s}
+button:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 38px #bc65df88}
+.hint{font:12px Arial,sans-serif;color:#c7a9d8;margin-top:15px}
+.card{animation:cardIn 1.5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(35px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+h1 span{animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 12px #d28aff55}to{text-shadow:0 0 35px #f0baff,0 0 65px #b35cff}}
+button{position:relative;overflow:hidden}
+button:after{content:"";position:absolute;top:-60%;left:-35%;width:25%;height:220%;background:#ffffff55;transform:rotate(25deg);animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%,65%{left:-40%}100%{left:140%}}
+#universe{display:none;min-height:100vh;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#211044 0%,#0c0820 48%,#03020a 100%);padding:55px 18px 70px;text-align:center}
+#universe.active{display:block;animation:fade .9s ease}
+#universe:before,#universe:after{content:"";position:absolute;inset:-20%;pointer-events:none;border-radius:50%;border:1px solid #d7a1ff18;animation:cosmic 24s linear infinite}
+#universe:after{inset:5% -35%;animation-duration:38s;transform:rotate(35deg);border-color:#ffb4e51a}
+@keyframes cosmic{to{transform:rotate(360deg) scale(1.08)}}
+.shooting-star{position:absolute;width:140px;height:2px;background:linear-gradient(90deg,#fff,transparent);filter:drop-shadow(0 0 6px #e6baff);transform:rotate(-35deg);animation:shoot 2.8s linear forwards;pointer-events:none}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-35deg)}10%{opacity:1}100%{opacity:0;transform:translate(-420px,280px) rotate(-35deg)}}
+.space{perspective:900px}
+.planet{animation:planetPulse 4s ease-in-out infinite, planetFloat 7s ease-in-out infinite}
+@keyframes planetPulse{50%{box-shadow:0 0 55px #e9baff,0 0 150px #a64bff99}}
+@keyframes planetFloat{50%{transform:translateY(-13px) rotate(8deg)}}
+.orbit{box-shadow:0 0 18px #d8a5ff18}
+.phrase{opacity:0;transform:translateY(18px) scale(.97);animation:phraseIn .7s ease forwards}
+@keyframes phraseIn{to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.universe-title{font:12px Arial,sans-serif;letter-spacing:5px;color:#dcb5ff}
+#universe h2{font-size:clamp(35px,7vw,65px);margin:14px 0 8px;text-shadow:0 0 25px #d58cff}
+.sub{font:14px Arial,sans-serif;color:#d6c4eb}
+.space{height:300px;max-width:900px;margin:10px auto 5px;position:relative;display:flex;align-items:center;justify-content:center}
+.orbit{position:absolute;width:260px;height:260px;border:1px solid #d8a5ff33;border-radius:50%;animation:spin 18s linear infinite}
+.orbit.two{width:390px;height:170px;transform:rotate(-25deg);animation-duration:25s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.planet{width:125px;height:125px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff0ff,#e6a4ff 18%,#8c42c8 55%,#301052 80%);box-shadow:0 0 35px #d18cff,0 0 100px #a64bff66;position:relative;z-index:2}
+.planet:after{content:"";position:absolute;width:190px;height:48px;border:8px solid #efc8ff99;border-left-color:#c88aff66;border-bottom-color:#fff0ff99;border-radius:50%;left:-34px;top:38px;transform:rotate(-22deg)}
+.love-line{max-width:780px;margin:10px auto 30px;padding:22px 18px;border:1px solid #e7bfff55;border-radius:20px;background:#160c2dbb;font-size:clamp(18px,3vw,25px);line-height:1.6;color:#fff0ff;box-shadow:0 0 35px #9f4fe933}
+#translations{max-width:950px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.phrase{padding:15px 13px;border:1px solid #d9aaff33;border-radius:14px;background:#ffffff09;backdrop-filter:blur(4px);font-size:17px;line-height:1.5}
+.phrase small{display:block;color:#d6a8ff;font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.end{margin:38px auto 0;color:#edc9ff;font-size:22px;line-height:1.6}
+.final-love{max-width:900px;margin:65px auto 10px;padding:35px 20px 42px;position:relative;border-radius:28px;border:1px solid #e8b7ff66;background:radial-gradient(ellipse at center,#5b267a66,#1b0d2dcc 70%);box-shadow:0 0 55px #c66cff33;overflow:hidden;opacity:0;transform:scale(.82);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.final-love.revealed{opacity:1;transform:scale(1)}
+.final-love .pre{font:12px Arial,sans-serif;letter-spacing:5px;color:#f4c8ff}
+.final-love h3{font-size:clamp(29px,6vw,58px);line-height:1.2;margin:20px 0;color:#fff;text-shadow:0 0 20px #df9cff,0 0 50px #ad55e9}
+.final-love .last{font-size:clamp(22px,4vw,34px);color:#ffd2ed;line-height:1.5}
+.final-love .big-heart{font-size:52px;display:inline-block;animation:heartbeat 1.2s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.13)}}
+.reveal-btn{margin-top:25px}
+.confetti{position:fixed;top:-20px;z-index:10;pointer-events:none;animation:confettiFall var(--dur) linear forwards}
+@keyframes confettiFall{to{transform:translate3d(var(--drift),110vh,0) rotate(900deg);opacity:.1}}
+.back{margin-top:25px;background:#ffffff12;border:1px solid #dcb5ff66}
+.heart{position:fixed;bottom:-30px;color:#d89aff;pointer-events:none;animation:float 9s linear infinite;opacity:.7}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+@media(max-width:560px){.letter{line-height:1.75}.space{height:250px}.orbit{width:210px;height:210px}.orbit.two{width:300px;height:135px}.planet{width:95px;height:95px}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<main>
+<section class="hero" id="inicio">
+ <div class="card">
+  <div class="eyebrow">15 de diciembre · Una nueva primera página</div>
+  <h1>Para ti, <span>Sara</span> 💜</h1>
+  <div class="date">13 MESES… Y HOY VOLVEMOS A ELEGIRNOS</div>
+  <article class="letter">
+   <p>Mi Sara hermosa, mi negra preciosa, mi Evangelin:</p>
+   <p>Hoy quiero pedirte que por un momento dejemos el ruido del mundo a un lado y nos quedemos solamente tú y yo, con el corazón en la mano. Mañana, 15 de diciembre, cumplimos trece meses de esta historia. Pero sé que tú deseas un borrón y cuenta nueva, volver a empezar, sentir que estamos celebrando nuestro primer mes. Y quiero decirte algo: si para volver a construir algo bonito contigo tengo que comenzar desde el primer capítulo, lo hago con todo el amor del mundo. No quiero que este nuevo comienzo sea solamente una fecha; quiero que sea una promesa hecha con hechos, paciencia, ternura y muchísimo amor.</p>
+   <p>No quiero borrar lo que hemos vivido como si no hubiera importado. Quiero aprender de cada momento, cuidar lo que nos hizo felices y dejar atrás aquello que nos haya lastimado. No puedo prometerte que seré perfecto, porque también soy humano y tengo mucho por aprender; pero sí puedo prometerte que quiero esforzarme cada día por ser alguien que te dé tranquilidad, que te escuche, que te respete, que te cuide y que nunca haga que dudes de lo valiosa que eres para mí.</p>
+   <p>Sara, eres el amor de mi vida. Eres esa persona que llegó a ocupar un lugar en mi corazón que nadie más podría llenar. Me encantas en tus días buenos y también en esos días en los que ni tú misma sabes cómo explicar lo que sientes. Me enamora tu sonrisa, tu forma de ser, tus ocurrencias, tu mirada y hasta esos pequeños detalles tuyos que quizá tú no notas, pero que para mí hacen que seas única. Si pudiera elegir de nuevo, entre millones de caminos y millones de personas, volvería a buscarte a ti.</p>
+   <p>Cuando te digo que eres mi Evangelin, no es solo un apodo bonito: es mi manera de decirte que eres alguien a quien quiero cuidar con el alma. Cuando imagino mi futuro, hay una imagen que me llena el corazón: tú y yo creciendo, cumpliendo sueños, construyendo un hogar lleno de risas y amor. Y sí, también me ilusiona imaginarte algún día como la futura mamá de nuestros hijos. No te lo digo para apresurar nada, sino porque cuando pienso en una vida bonita, mi corazón te pone a ti en ella.</p>
+   <p>Quiero ser tu compañero, tu lugar seguro y esa persona con quien puedas celebrar las cosas pequeñas y enfrentar las difíciles. Quiero volver a enamorarte sin dar por sentado tu cariño. Quiero invitarte a descubrirnos otra vez, preguntarte cómo estuvo tu día, escucharte de verdad, hacerte reír por cualquier bobada y recordarte, incluso en los días normales, que eres mi persona favorita.</p>
+   <p>Así que hoy no te estoy pidiendo que olvides mágicamente todo ni que finjamos que nunca pasó nada. Te estoy ofreciendo un comienzo nuevo, con un corazón que te sigue eligiendo y con ganas sinceras de hacerlo mejor. Que este sea nuestro primer mes otra vez: el primero de una etapa más consciente, más bonita y más nuestra. Que nos sobren motivos para quedarnos, palabras para entendernos y abrazos para volver a encontrarnos.</p>
+   <p>Gracias por ser tú, mi negra hermosa. Gracias por cada recuerdo, por cada sonrisa y por seguir siendo tan especial para mí. Ojalá pudiera meter en una cajita todo lo que siento y ponerla en tus manos para que vieras lo inmenso que es. Como no puedo, hice este pequeño universo: porque ni el cielo, ni las estrellas, ni todos los idiomas del mundo me alcanzan para explicarte cuánto te amo.</p>
+   <p>Feliz primer mes de nuestra nueva historia, mi Sara. No importa cuántas veces tengamos que empezar: mi deseo es que cada vez sepamos amarnos mejor. Te amo demasiado, mi negra hermosa. Hoy, mañana y en cada nuevo comienzo. 💜</p>
+  </article>
+  <div class="signature">Con todo mi amor, para siempre tuyo. 💜</div>
+  <button id="start">✨ Que comience el show ✨</button>
+  <div class="hint">Sube el volumen de tu corazón… lo que viene es para ti.</div>
+ </div>
+</section>
+<section id="universe">
+ <div class="universe-title">UN UNIVERSO ENTERO NO SERÍA SUFICIENTE</div>
+ <h2>Te amo, Sara 💜</h2>
+ <div class="sub">Un mismo sentimiento, dicho de muchas maneras.</div>
+ <div class="space"><div class="orbit"></div><div class="orbit two"></div><div class="planet"></div></div>
+ <div class="love-line">Como no me alcanza con un solo idioma, te digo que te amo en todos los idiomas que existen. 💜</div>
+ <div id="translations"></div>
+ <div class="end">Y si algún idioma todavía no tiene palabras para esto,<br>yo lo inventaría solo para decirte: <strong>TE AMO, MI NEGRA HERMOSA.</strong><br>🌌💜🌌</div>
+ <button class="reveal-btn" id="reveal">💜 Hay algo más que quiero decirte…</button>
+ <div class="final-love" id="finalLove">
+  <div class="pre">PARA QUE LO ESCUCHE EL UNIVERSO ENTERO</div>
+  <h3>Si lo sabe Dios,<br>¡que lo sepa el mundo!</h3>
+  <div class="last">Te amo demasiado,<br>mi negrita hermosa y preciosa 💜</div>
+  <div class="big-heart">💜</div>
+ </div>
+ <button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})">Volver a leer mi carta</button>
+</section>
+</main>
+<script>
+// Fondo estrellado animado, sin dependencias externas.
+const glow=document.createElement('div');glow.className='cursor-glow';document.body.appendChild(glow);
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;stars=Array.from({length:Math.min(220,Math.floor(innerWidth*innerHeight/6500))},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.6+.25,a:Math.random(),s:Math.random()*.012+.003}))}
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);for(const p of stars){p.a+=p.s;if(p.a>1||p.a<0)p.s*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(238,211,255,${Math.max(.12,p.a)})`;ctx.fill()}requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+const words=[
+['Español','Te amo demasiado, mi negra hermosa 💜'],
+['English','I love you so much, my beautiful girl 💜'],
+['Français','Je t’aime tellement, ma belle 💜'],
+['Italiano','Ti amo tantissimo, mia bellissima 💜'],
+['Português','Eu te amo demais, minha linda 💜'],
+['Deutsch','Ich liebe dich so sehr, meine Schöne 💜'],
+['Nederlands','Ik hou ontzettend veel van je, mijn mooie 💜'],
+['Català','T’estimo moltíssim, preciosa 💜'],
+['Galego','Quérote moitísimo, miña fermosa 💜'],
+['Euskara','Izugarri maite zaitut, ederra 💜'],
+['日本語 · Japonés','大好きだよ、僕の美しい人 💜'],
+['한국어 · Coreano','너무 사랑해, 나의 아름다운 사람 💜'],
+['中文 · Chino','我非常爱你，我美丽的女孩 💜'],
+['العربية · Árabe','أحبك كثيرًا يا جميلتي 💜'],
+['हिन्दी · Hindi','मैं तुमसे बहुत प्यार करता हूँ, मेरी खूबसूरत 💜'],
+['বাংলা · Bengalí','আমি তোমাকে ভীষণ ভালোবাসি, আমার সুন্দরী 💜'],
+['Русский · Ruso','Я очень сильно тебя люблю, моя красавица 💜'],
+['Українська · Ucraniano','Я тебе дуже сильно кохаю, моя красуне 💜'],
+['Ελληνικά · Griego','Σ’ αγαπώ πάρα πολύ, όμορφή μου 💜'],
+['Türkçe · Turco','Seni çok seviyorum, benim güzelim 💜'],
+['עברית · Hebreo','אני אוהב אותך כל כך, יפה שלי 💜'],
+['فارسی · Persa','خیلی دوستت دارم، زیبای من 💜'],
+['Kiswahili · Suajili','Nakupenda sana, mrembo wangu 💜'],
+['Afrikaans','Ek is baie lief vir jou, my mooi meisie 💜'],
+['Svenska · Sueco','Jag älskar dig så mycket, min vackra 💜'],
+['Norsk · Noruego','Jeg elsker deg så høyt, vakre du 💜'],
+['Dansk · Danés','Jeg elsker dig så højt, min smukke 💜'],
+['Suomi · Finés','Rakastan sinua todella paljon, kaunokaiseni 💜'],
+['Polski · Polaco','Kocham cię bardzo, moja piękna 💜'],
+['Čeština · Checo','Miluji tě tolik, moje krásko 💜'],
+['Română · Rumano','Te iubesc enorm, frumoasa mea 💜'],
+['Magyar · Húngaro','Nagyon szeretlek, gyönyörűm 💜'],
+['ภาษาไทย · Tailandés','ฉันรักคุณมากนะ คนสวยของฉัน 💜'],
+['Tiếng Việt · Vietnamita','Anh yêu em rất nhiều, cô gái xinh đẹp của anh 💜'],
+['Filipino','Mahal na mahal kita, aking ganda 💜'],
+['Bahasa Indonesia','Aku sangat mencintaimu, wanita cantikku 💜'],
+['Bahasa Melayu','Saya sangat mencintai awak, si cantik 💜'],
+['ქართული · Georgiano','ძალიან მიყვარხარ, ჩემო ლამაზო 💜'],
+['Հայերեն · Armenio','Ես քեզ անչափ սիրում եմ, իմ գեղեցկուհի 💜'],
+['Azərbaycanca · Azerí','Səni çox sevirəm, mənim gözəlim 💜'],
+['ქართული · Georgiano','ძალიან მიყვარხარ, ჩემო ლამაზო 💜'],
+['Esperanto','Mi amas vin tre multe, mia belulino 💜'],
+['Latin','Te valde amo, mea pulcherrima 💜']
+];
+const box=document.getElementById('translations');
+words.forEach(([lang,phrase],i)=>{const el=document.createElement('div');el.className='phrase';el.style.animationDelay=(i*.07)+'s';const small=document.createElement('small');small.textContent=lang;el.append(small,document.createTextNode(phrase));box.appendChild(el)});
+function hearts(amount=30){for(let i=0;i<amount;i++){const h=document.createElement('div');h.className='heart';h.textContent=['💜','💕','✨','💗'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.animationDelay=Math.random()*4+'s';h.style.animationDuration=(7+Math.random()*6)+'s';h.style.fontSize=(14+Math.random()*26)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),14000)}}
+function shootingStars(){const u=document.getElementById('universe');for(let i=0;i<3;i++){setTimeout(()=>{const s=document.createElement('i');s.className='shooting-star';s.style.top=(10+Math.random()*55)+'%';s.style.left=(35+Math.random()*65)+'%';u.appendChild(s);setTimeout(()=>s.remove(),3000)},i*650)}}
+function celebration(){for(let i=0;i<95;i++){const c=document.createElement('span');c.className='confetti';c.textContent=['💜','💖','✨','🌟'][Math.floor(Math.random()*4)];c.style.left=Math.random()*100+'vw';c.style.setProperty('--dur',(3+Math.random()*4)+'s');c.style.setProperty('--drift',(Math.random()*260-130)+'px');c.style.fontSize=(12+Math.random()*22)+'px';document.body.appendChild(c);setTimeout(()=>c.remove(),7500)}}
+document.getElementById('start').addEventListener('click',()=>{const u=document.getElementById('universe');u.classList.add('active');u.scrollIntoView({behavior:'smooth'});hearts(36);shootingStars();setInterval(shootingStars,4500)});
+document.getElementById('reveal').addEventListener('click',()=>{const f=document.getElementById('finalLove');f.classList.add('revealed');f.scrollIntoView({behavior:'smooth',block:'center'});celebration();hearts(55);});
+</script>
+</body>
+</html>
